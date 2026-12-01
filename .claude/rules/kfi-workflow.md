@@ -1,6 +1,6 @@
 <!--
   GENERATED FILE — DO NOT EDIT HERE.
-  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v2.5.0
+  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.0.0
   Change the source there and run: bun run scripts/apply.ts --target <this repo>
   A local edit fails the drift check in CI and is reverted by the next sync.
 -->
@@ -24,7 +24,8 @@ The pull request is the review record. The merge is the approval. Every change n
 **Client work needs a Linear ticket first.** Client work is:
 
 - any change in a repository whose work profile is `customer-engagement` in
-  `internal/qms/repos.json` (today: `rezervari` and `rezervari-ancuta-bucur`);
+  `internal/qms/repos.json` (today: `rezervari`, `rezervari-ancuta-bucur`, `cj-salaj-gis`,
+  `screeningtb` and `anca-zanfirache`);
 - any change made under a customer agreement, in any other repository.
 
 The ticket holds the acceptance criteria and the authoriser.
@@ -61,12 +62,18 @@ sets the tier.
 
 | Tier | Work profile | Repositories today |
 |---|---|---|
-| Production | `customer-engagement` or `service-in-use` | `rezervari`, `rezervari-ancuta-bucur`, `kronstadtsoft` |
+| Production | `customer-engagement` or `service-in-use` | `rezervari`, `rezervari-ancuta-bucur`, `kronstadtsoft`, `cj-salaj-gis`, `screeningtb`, `anca-zanfirache` |
 | Build | any other profile, or no entry | all others |
+
+The list follows `internal/qms/repos.json`. The repository property `delivery-tier` (`production`
+or `build`) carries the tier to GitHub; a scheduled workflow in `internal` sets it from
+`repos.json` each day. The organisation ruleset "Production checks" applies to each repository
+whose property is `production`.
 
 **Production.**
 
-- Required checks include browser (e2e) tests on every pull request.
+- The required check `ci-required` passes only when every CI job passed, browser (e2e) tests
+  included, on every pull request.
 - The branch must be current with `main` before merge.
 - An agent may merge after the required checks pass.
 - A person creates the release tag. The release needs green checks, e2e included, on the tagged
@@ -75,7 +82,8 @@ sets the tier.
 **Build.**
 
 - Required checks on a pull request are the fast checks only: install, static checks, unit
-  tests and build. Browser (e2e) tests are not required on a pull request.
+  tests and build. Browser (e2e) tests are not required on a pull request. The tier ruleset adds
+  no required check to a Build repository.
 - The branch does not need to be current with `main`.
 - An agent may merge after the required checks pass.
 - Browser (e2e) tests run on `main` after merge. One run covers all merges since the last run.
@@ -119,6 +127,14 @@ history of the PR body as the record of who ticked each box and when.
 action, which is in a private repository. There the `pr-checklist` job skips and is not
 required. The checklist still applies: the author fills it in before the merge. The
 Administrator made this decision on 30 October 2026.
+
+**Renovate's dependency updates. In force from 1 December 2026.** The Administrator made this
+decision on that date. A pull request that `kronstadtsoft-renovate[bot]` opens on a `renovate/`
+branch carries no checklist: no person writes it, and CI checks it. `pr-checklist` passes it
+when Renovate sent the event. A person who pushes onto the branch, or edits the pull request,
+fills in the checklist as for any other pull request. Renovate merges by itself only in the
+build-tier repositories that `kronstadtsoft/renovate` lists, once every check is green. A
+person merges the rest.
 
 ## Commits
 
