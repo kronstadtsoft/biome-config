@@ -1,6 +1,6 @@
 <!--
   GENERATED FILE — DO NOT EDIT HERE.
-  Source: kronstadtsoft/rules · rules/kfi-repository.md · rule set v2.5.0
+  Source: kronstadtsoft/rules · rules/kfi-repository.md · rule set v3.0.0
   Change the source there and run: bun run scripts/apply.ts --target <this repo>
   A local edit fails the drift check in CI and is reverted by the next sync.
 -->
@@ -40,6 +40,14 @@ Existing required checks remain in force until a reviewed change replaces them; 
 When introducing or changing automated checks, verify they exercise the intended behaviour. Avoid tests that merely mirror the implementation.
 CI should run on pull requests and main for code it verifies. Cancel superseded PR runs; preserve release evidence for main commits.
 Default workflow permissions to contents: read, widening only where the job needs it.
+
+## CI building blocks
+
+Every workflow job sets `timeout-minutes`. The rule set check fails a job without it.
+Each CI workflow ends with the aggregate job `ci-required`, which needs every other job of the workflow and runs with `if: always()`. A ruleset requires this one name.
+Use the shared blocks of `kronstadtsoft/.github` (report-deploy, deploy-guard, health-check, rollback, flaky-tests) instead of a copy.
+Pin each action and reusable workflow of a Kronstadtsoft repository by tag, never by `@main`.
+A test that fails on `main` and passes on the automatic re-run is a flake. It gets an issue with the label `flaky-test`. Fix the cause or remove the test. Do not raise the retries to hide it.
 
 ## Delivery and accessibility
 
