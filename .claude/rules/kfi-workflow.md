@@ -1,6 +1,6 @@
 <!--
   GENERATED FILE — DO NOT EDIT HERE.
-  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.0.0
+  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.1.0
   Change the source there and run: bun run scripts/apply.ts --target <this repo>
   A local edit fails the drift check in CI and is reverted by the next sync.
 -->
@@ -40,7 +40,11 @@ requests or needs follow-up.
    format: `alexandruadam/kfi-42-short-slug`. This name links the PR to the issue and moves the
    issue to `In Review`. Copy the name from the issue; do not type it. For other work, use a
    short descriptive name, for example `alexandruadam/fix-biome-excludes`. If other work has a
-   ticket, use the ticket's branch name.
+   ticket, use the ticket's branch name. In a `customer-engagement` repository, the required
+   check `pr-checklist` fails a pull request whose branch name does not start with the ticket
+   (`kfi-<n>`, with or without a `name/` prefix). Exempt: the QMS record branches (`qms/`), the
+   rule set syncs (`rules/sync-<version>`), releases (`release/`), and the `renovate/` and
+   `dependabot/` branches of a pull request that the bot opened.
 3. **Open a pull request for every change.** Never push to `main`. GitHub refuses a direct push
    through a branch-protection ruleset with no bypass actors, on every repo. The local
    `pre-push` hook refuses it a second earlier. GitHub refuses a force-push to `main` and
@@ -180,10 +184,20 @@ drift check fails until then.
 **Do not start client work without the ticket open.** The ticket holds the acceptance criteria
 and the authoriser. Work ticketed after the fact records the outcome, not the requirement.
 
-## Bypassing the hooks
+## Enforcement is in GitHub
 
-A `PreToolUse` hook refuses `--no-verify`, `git commit -n`, `core.hooksPath` overrides, and
-`HUSKY=0`. The hook binds the agent, not the person. A person at a terminal can still type the
-bypass, and must be able to, because emergencies exist.
+**In force from 6 December 2026.** The Administrator made this decision on that date: we work
+with several agents and with people, so a rule binds through GitHub, not through the hooks of one
+agent's tools.
 
-If a push is rejected, fix the branch name or create the ticket. Never use the flag.
+GitHub is the authority for each rule above:
+
+- The organisation ruleset "Protected default branch" refuses a direct push, a force-push and
+  the deletion of `main`.
+- The required check `pr-checklist` fails a pull request without the checklist, and a client-work
+  pull request whose branch does not name its ticket.
+
+The local `pre-push` git hook (`internal/qms/scripts/pre-push`) checks the push to `main` and the
+ticket in the branch name before the push. It only reports a problem sooner; CI decides. If a push or a check fails, fix
+the branch name or create the ticket. Do not skip the hook to get past it: the pull request
+fails in CI.
