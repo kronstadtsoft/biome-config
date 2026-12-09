@@ -8,7 +8,6 @@
     }
   },
   "enabledPlugins": {
-    "kronstadtsoft-ship@kronstadtsoft": true,
-    "delegate-to-codex@kronstadtsoft": true
+    "kronstadtsoft-ship@kronstadtsoft": true
   }
 }

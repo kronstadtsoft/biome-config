@@ -25,4 +25,4 @@ jobs:
           persist-credentials: false
       # The rule set sync writes the version of the copy here, so the check compares the copy with
       # the source it came from. A new rule set reaches the repository with its re-sync.
-      - uses: kronstadtsoft/rules@v3.1.0
+      - uses: kronstadtsoft/rules@v3.3.0
