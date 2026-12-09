@@ -1,6 +1,6 @@
 <!--
   GENERATED FILE — DO NOT EDIT HERE.
-  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.1.0
+  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.3.0
   Change the source there and run: bun run scripts/apply.ts --target <this repo>
   A local edit fails the drift check in CI and is reverted by the next sync.
 -->
@@ -103,19 +103,22 @@ Every pull request, in both tiers and from every author, carries the checklist f
 `.github/pull_request_template.md`:
 
 1. **Simplified.** Run the `simplify` skill once on the whole branch diff.
-2. **Code reviewed.** When Codex is installed and has quota, review the branch diff with Codex
-   Sol at high effort (the `delegate-to-codex` skill). This saves the Claude subscriptions.
-   When Codex is not installed or reports a usage limit, run the `code-review` skill on Opus at
-   medium effort. Do not wait for the Codex quota. Fix each confirmed finding, or give a
-   one-line reason for a dismissed finding.
+2. **Code reviewed.** Review the branch diff on Opus at medium effort (the `code-review` skill; a
+   non-Opus session delegates the review to Opus). When Opus is not available or reports a usage
+   limit, delegate a read-only review to Gemini 4 Neon as the `ship` skill describes; in an
+   environment where neither Opus nor Neon can run, stop and ask the owner. Do not wait for quota.
+   Fix each confirmed finding, or give a one-line reason for a dismissed finding.
 3. **Verified in a real flow.** Exercise the changed behaviour as a user would, and write what
    you ran and the result.
 
 Write the short SHA of the head commit in `Checked at commit`, then tick the boxes. The
 `ship` skill (plugin `kronstadtsoft-ship`) runs the steps and fills the checklist.
 
-**Merge and deploy without asking. In force from 1 November 2026,** with the Opus fallback in
-step 2. The Administrator made this decision on that date. When the author ticks the three
+**Opus review by default. In force from 9 December 2026.** The Administrator made this decision on
+that date: Opus at medium effort replaces Codex as the default reviewer in step 2, with Gemini 4
+Neon as the fallback.
+
+**Merge and deploy without asking. In force from 1 November 2026.** The Administrator made this decision on that date. When the author ticks the three
 boxes, the agent does not ask the owner before the merge or the deploy. Auto-merge is on from
 when the pull request opens. After the merge, the agent deploys by the repository's deploy path:
 
@@ -196,8 +199,11 @@ GitHub is the authority for each rule above:
   the deletion of `main`.
 - The required check `pr-checklist` fails a pull request without the checklist, and a client-work
   pull request whose branch does not name its ticket.
+- The required check `secret-scan` fails a pull request in a private repository whose diff adds a
+  secret (see `kfi-secrets.md` for the mandatory rotation procedure).
 
-The local `pre-push` git hook (`internal/qms/scripts/pre-push`) checks the push to `main` and the
-ticket in the branch name before the push. It only reports a problem sooner; CI decides. If a push or a check fails, fix
-the branch name or create the ticket. Do not skip the hook to get past it: the pull request
-fails in CI.
+The local `pre-push` git hook (`internal/qms/scripts/pre-push`) scans outgoing commits for secrets
+and checks the push to `main` and the ticket in the branch name before the push. It reports a
+problem before secrets leave the machine; CI decides. If a push or a check fails, fix the secret
+(rotating first if it was already pushed), the branch name, or the ticket. Do not skip the hook
+with `--no-verify`.
