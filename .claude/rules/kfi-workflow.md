@@ -1,6 +1,6 @@
 <!--
   GENERATED FILE — DO NOT EDIT HERE.
-  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.3.0
+  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.4.0
   Change the source there and run: bun run scripts/apply.ts --target <this repo>
   A local edit fails the drift check in CI and is reverted by the next sync.
 -->
@@ -142,6 +142,13 @@ when Renovate sent the event. A person who pushes onto the branch, or edits the 
 fills in the checklist as for any other pull request. Renovate merges by itself only in the
 build-tier repositories that `kronstadtsoft/renovate` lists, once every check is green. A
 person merges the rest.
+
+**Release-bot upgrade pull requests (`kfi-erp-release[bot]`).** The 1 December 2026 Renovate
+decision applies to the release-bot upgrade pull requests that `kfi-erp-release[bot]` opens on
+`kronstadt-erp-` branches in `kfi-erp`: no person writes them, and CI checks them.
+`pr-checklist` passes them when `kfi-erp-release[bot]` sent the event; a person who pushes onto
+the branch, or edits the pull request, fills in the checklist as for any other pull request.
+The Administrator approved the `kfi-erp-release` GitHub App on 10 December 2026.
 
 ## Commits
 
