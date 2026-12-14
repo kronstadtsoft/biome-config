@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: scan
-        uses: kronstadtsoft/rules/actions/sast@v3.5.0
+        uses: kronstadtsoft/rules/actions/sast@v3.6.0
         with:
           full-scan: ${{ github.event_name == 'workflow_dispatch' && 'true' || 'false' }}
       - if: ${{ !cancelled() && steps.scan.outputs.scanned == 'true' }}
