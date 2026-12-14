@@ -1,6 +1,6 @@
 <!--
   GENERATED FILE — DO NOT EDIT HERE.
-  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.5.0
+  Source: kronstadtsoft/rules · rules/kfi-workflow.md · rule set v3.6.0
   Change the source there and run: bun run scripts/apply.ts --target <this repo>
   A local edit fails the drift check in CI and is reverted by the next sync.
 -->
@@ -212,6 +212,12 @@ GitHub is the authority for each rule above:
   files of a pull request in a private repository, failing on new `ERROR`-severity findings (skipping
   docs-only diffs and non-code repositories; ISO/IEC 27001 A.8.29). Fix real issues or document a
   narrow `nosemgrep` justification.
+- The check `license-check` verifies production dependency licenses in tracked npm (`package-lock.json`),
+  pnpm (`pnpm-lock.yaml`, including workspaces and nested lockfiles), and Composer (`composer.lock`)
+  lockfiles against Kronstadtsoft's explicit SPDX allowlist when dependency manifests or the workflow
+  change on a pull request (ISO/IEC 27001 A.5.32). `bun.lock` emits a warning (no license metadata),
+  and Python dependencies and `devDependencies` are outside this automated gate. Any exception in
+  `.license-allowlist.json` requires explicit Administrator approval (`approvedBy`) before merge.
 
 The local `pre-push` git hook (`internal/qms/scripts/pre-push`) scans outgoing commits for secrets
 and checks the push to `main` and the ticket in the branch name before the push. It reports a
