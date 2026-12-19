@@ -20,9 +20,9 @@ jobs:
     runs-on: [hl-small]
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       # The rule set sync writes the version of the copy here, so the check compares the copy with
       # the source it came from. A new rule set reaches the repository with its re-sync.
-      - uses: kronstadtsoft/rules@v3.6.0
+      - uses: kronstadtsoft/rules@v3.6.2
