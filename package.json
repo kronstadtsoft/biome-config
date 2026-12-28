@@ -4,7 +4,7 @@
   "description": "The shared Biome configuration for Kronstadtsoft TypeScript projects.",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@12.30.1",
+  "packageManager": "pnpm@12.31.0",
   "engines": {
     "node": ">=24"
   },
@@ -35,8 +35,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
-    "@types/node": "^26.0.0",
-    "typescript": "7.0.2"
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
   },
   "peerDependencies": {
     "@biomejs/biome": "^2.5.6"
